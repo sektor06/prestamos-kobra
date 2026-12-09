@@ -121,6 +121,12 @@ export function AuthProvider({ children }) {
     aplicarTemaEmpresa(empresa)
   }, [empresa])
 
+  // Diseño por tipo de usuario: el cobrador (calle, celular) usa el tema "Caribe"; el resto,
+  // incluido el inicio de sesión, el tema "Fintech Claro".
+  useEffect(() => {
+    document.documentElement.dataset.tema = perfil?.rol === 'cobrador' ? 'cobrador' : 'panel'
+  }, [perfil?.rol])
+
   async function refrescarPerfil() {
     if (session) await cargarPerfil(session.user.id)
   }

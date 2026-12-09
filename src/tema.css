@@ -1,0 +1,309 @@
+/* =====================================================================
+   Rediseño de Kobra — dos temas que se aplican sobre index.css
+   · data-tema="panel"    → A "Fintech Claro": administrador, supervisor, prestamista y login
+   · data-tema="cobrador" → C "Caribe": cobradores en la calle
+   El atributo se pone en <html> (AuthContext). Los colores de marca que una
+   empresa elige en "Mi empresa" siguen mandando sobre --verde (tema.js).
+   ===================================================================== */
+
+/* ------------------------------------------------------------------ A: Fintech Claro */
+html[data-tema="panel"] {
+  --verde: #0A7A55;
+  --verde-oscuro: #08684A;
+  --azul-oscuro: #0E1B2C;
+  --gris: #51607A;
+  --gris-claro: #F4F6F8;
+  --fuente-titulos: 'Plus Jakarta Sans', system-ui, sans-serif;
+  --fuente-texto: 'Plus Jakarta Sans', system-ui, sans-serif;
+  --sombra-sm: none;
+  --sombra-md: 0 4px 14px rgba(14, 27, 44, 0.07);
+  --sombra-lg: 0 18px 40px rgba(14, 27, 44, 0.09);
+  --borde-tema: #E3E8EE;
+}
+
+html[data-tema="panel"] h1,
+html[data-tema="panel"] h2,
+html[data-tema="panel"] h3 { letter-spacing: -0.02em; }
+
+/* Botones */
+html[data-tema="panel"] .boton-primario {
+  border-radius: 10px;
+  font-weight: 700;
+  min-height: 44px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 1px 0 rgba(255, 255, 255, 0.18) inset, 0 2px 6px color-mix(in srgb, var(--verde) 30%, transparent);
+}
+html[data-tema="panel"] .boton-secundario {
+  border: 1px solid #CBD3DE;
+  border-radius: 10px;
+  color: var(--azul-oscuro);
+  font-weight: 700;
+  min-height: 44px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+html[data-tema="panel"] .boton-secundario:hover:not(:disabled) { background: var(--gris-claro); }
+
+/* Campos */
+html[data-tema="panel"] input:not([type="checkbox"]):not([type="radio"]):not([type="file"]),
+html[data-tema="panel"] select,
+html[data-tema="panel"] textarea,
+html[data-tema="panel"] .campo-busqueda {
+  border: 1px solid #CBD3DE;
+  border-radius: 10px;
+  font-family: inherit;
+}
+
+/* Tarjetas */
+html[data-tema="panel"] .kpi-tarjeta,
+html[data-tema="panel"] .tarjeta-panel,
+html[data-tema="panel"] .tabla-datos-envoltorio,
+html[data-tema="panel"] .tarjeta-cliente,
+html[data-tema="panel"] .tarjeta-prestamo,
+html[data-tema="panel"] .tarjeta-cobro,
+html[data-tema="panel"] .tarjeta-cobrador,
+html[data-tema="panel"] .tarjeta-empresa {
+  border: 1px solid var(--borde-tema);
+  border-radius: 14px;
+  box-shadow: none;
+}
+html[data-tema="panel"] a.tarjeta-cliente:hover,
+html[data-tema="panel"] a.tarjeta-prestamo:hover,
+html[data-tema="panel"] a.tarjeta-cobro:hover,
+html[data-tema="panel"] .accion-rapida:hover { transform: none; box-shadow: var(--sombra-md); }
+
+html[data-tema="panel"] .accion-rapida {
+  border: 1px solid #CBD3DE;
+  border-radius: 10px;
+  box-shadow: none;
+}
+
+/* KPIs */
+html[data-tema="panel"] .kpi-tarjeta { padding: 20px; gap: 16px; }
+html[data-tema="panel"] .kpi-valor { font-size: 1.65rem; font-weight: 800; letter-spacing: -0.02em; }
+html[data-tema="panel"] .kpi-etiqueta { font-weight: 600; font-size: 0.82rem; }
+html[data-tema="panel"] .kpi-icono { border-radius: 12px; }
+html[data-tema="panel"] .kpi-icono-verde { background: color-mix(in srgb, var(--verde) 12%, white); }
+html[data-tema="panel"] .kpi-icono-azul { background: #E6EEF9; color: #1F4E96; }
+
+/* Tablas */
+html[data-tema="panel"] .tabla-datos thead th { color: var(--gris); border-bottom: 1px solid var(--borde-tema); }
+html[data-tema="panel"] .tabla-datos tbody tr { border-bottom: 1px solid #EDF0F4; }
+html[data-tema="panel"] .tabla-datos tbody tr:hover { background: var(--gris-claro); }
+html[data-tema="panel"] .celda-monto { color: var(--azul-oscuro); font-weight: 600; }
+
+html[data-tema="panel"] .badge-mora { border-radius: 99px; padding: 3px 10px; font-weight: 700; }
+
+/* Menú lateral claro */
+html[data-tema="panel"] .panel-sidebar {
+  background: #fff;
+  border-right: 1px solid var(--borde-tema);
+}
+html[data-tema="panel"] .panel-sidebar-logo { border-bottom: 1px solid var(--borde-tema); }
+html[data-tema="panel"] .panel-nav-link {
+  color: #3B4A63;
+  border-left: 0;
+  border-radius: 10px;
+  font-weight: 600;
+  font-size: 0.92rem;
+}
+html[data-tema="panel"] .panel-nav-link:hover { background: var(--gris-claro); color: var(--azul-oscuro); }
+html[data-tema="panel"] .panel-nav-link-activo,
+html[data-tema="panel"] .panel-nav-link-activo:hover {
+  background: color-mix(in srgb, var(--verde) 12%, white);
+  color: var(--verde-oscuro);
+  border-left: 0;
+}
+html[data-tema="panel"] .panel-sidebar-footer { border-top: 1px solid var(--borde-tema); }
+html[data-tema="panel"] .panel-boton-salir {
+  color: #3B4A63;
+  border: 1px solid #CBD3DE;
+  border-radius: 10px;
+  font-weight: 600;
+}
+html[data-tema="panel"] .panel-boton-salir:hover { background: var(--gris-claro); color: var(--azul-oscuro); }
+
+/* Barra superior */
+html[data-tema="panel"] .panel-topbar { box-shadow: none; border-bottom: 1px solid var(--borde-tema); }
+html[data-tema="panel"] .panel-titulo-pagina { font-size: 1.25rem; font-weight: 800; letter-spacing: -0.02em; }
+html[data-tema="panel"] .avatar-circulo {
+  background: color-mix(in srgb, var(--verde) 14%, white);
+  color: var(--verde-oscuro);
+}
+html[data-tema="panel"] .panel-saludo h1 { font-size: 1.75rem; font-weight: 800; }
+
+/* Login */
+html[data-tema="panel"] .pantalla-login::before {
+  background:
+    radial-gradient(520px 320px at 85% -5%, color-mix(in srgb, var(--verde) 12%, transparent), transparent 65%),
+    var(--gris-claro);
+}
+html[data-tema="panel"] .pantalla-login form,
+html[data-tema="panel"] .pantalla-login .opciones-onboarding {
+  border: 1px solid var(--borde-tema);
+  border-radius: 16px;
+  box-shadow: var(--sombra-lg);
+}
+html[data-tema="panel"] .pantalla-login input { border: 1px solid #CBD3DE; border-radius: 10px; }
+html[data-tema="panel"] .pantalla-login button {
+  border-radius: 10px;
+  font-weight: 700;
+  min-height: 48px;
+  box-shadow: 0 1px 0 rgba(255, 255, 255, 0.18) inset, 0 2px 6px color-mix(in srgb, var(--verde) 30%, transparent);
+}
+
+/* ------------------------------------------------------------------ C: Caribe */
+html[data-tema="cobrador"] {
+  --verde: #C8431B;          /* acción principal: coral */
+  --verde-oscuro: #A53514;
+  --azul-oscuro: #0B3C49;    /* tinta azul petróleo */
+  --gris: #3F6672;
+  --gris-claro: #FBF3E4;     /* arena */
+  --rojo-error: #B42318;
+  --fuente-titulos: 'Gabarito', system-ui, sans-serif;
+  --fuente-texto: 'Figtree', system-ui, sans-serif;
+  --sombra-sm: none;
+  --sombra-md: none;
+  --sombra-lg: 5px 5px 0 #0B3C49;
+  --sol: #FFC857;
+  --papel: #FFFDF8;
+  --linea: #E4D6B8;
+}
+
+html[data-tema="cobrador"] body { background: var(--gris-claro); }
+html[data-tema="cobrador"] h1,
+html[data-tema="cobrador"] h2,
+html[data-tema="cobrador"] h3 { font-weight: 800; letter-spacing: -0.01em; }
+
+/* Botones grandes, con borde y "relieve" */
+html[data-tema="cobrador"] .boton-primario {
+  background: var(--verde);
+  color: #fff;
+  border: 2px solid var(--azul-oscuro);
+  border-radius: 14px;
+  font-family: var(--fuente-titulos);
+  font-weight: 800;
+  min-height: 52px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 4px 0 var(--azul-oscuro);
+}
+html[data-tema="cobrador"] .boton-secundario {
+  background: #fff;
+  color: var(--azul-oscuro);
+  border: 2px solid var(--azul-oscuro);
+  border-radius: 14px;
+  font-weight: 700;
+  min-height: 48px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 3px 0 var(--azul-oscuro);
+}
+html[data-tema="cobrador"] .boton-primario:active:not(:disabled),
+html[data-tema="cobrador"] .boton-secundario:active:not(:disabled) {
+  transform: translateY(3px);
+  box-shadow: 0 1px 0 var(--azul-oscuro);
+}
+html[data-tema="cobrador"] .boton-primario:hover:not(:disabled) { background: var(--verde-oscuro); }
+html[data-tema="cobrador"] .enlace-volver { color: var(--azul-oscuro); font-weight: 700; }
+
+/* Campos */
+html[data-tema="cobrador"] input:not([type="checkbox"]):not([type="radio"]):not([type="file"]),
+html[data-tema="cobrador"] select,
+html[data-tema="cobrador"] textarea,
+html[data-tema="cobrador"] .campo-busqueda {
+  background: var(--papel);
+  border: 2px solid var(--azul-oscuro);
+  border-radius: 12px;
+  font-family: inherit;
+}
+html[data-tema="cobrador"] input:focus,
+html[data-tema="cobrador"] select:focus,
+html[data-tema="cobrador"] textarea:focus {
+  border-color: var(--azul-oscuro);
+  box-shadow: 0 0 0 3px var(--sol);
+}
+
+/* Tarjetas */
+html[data-tema="cobrador"] .tarjeta-cliente,
+html[data-tema="cobrador"] .tarjeta-prestamo,
+html[data-tema="cobrador"] .tarjeta-cobro,
+html[data-tema="cobrador"] .tarjeta-cobrador,
+html[data-tema="cobrador"] .tarjeta-empresa,
+html[data-tema="cobrador"] .tarjeta-panel,
+html[data-tema="cobrador"] .kpi-tarjeta {
+  background: var(--papel);
+  border: 2px solid var(--azul-oscuro);
+  border-radius: 18px;
+  box-shadow: none;
+}
+html[data-tema="cobrador"] .tarjeta-menu {
+  background: var(--papel);
+  border: 2px solid var(--azul-oscuro);
+  border-radius: 18px;
+  box-shadow: 0 4px 0 var(--azul-oscuro);
+  font-weight: 700;
+}
+html[data-tema="cobrador"] a.tarjeta-menu:hover,
+html[data-tema="cobrador"] a.tarjeta-cliente:hover,
+html[data-tema="cobrador"] a.tarjeta-prestamo:hover,
+html[data-tema="cobrador"] a.tarjeta-cobro:hover { transform: translateY(-2px); box-shadow: 0 6px 0 var(--azul-oscuro); }
+html[data-tema="cobrador"] a.tarjeta-menu:active,
+html[data-tema="cobrador"] a.tarjeta-cliente:active,
+html[data-tema="cobrador"] a.tarjeta-prestamo:active,
+html[data-tema="cobrador"] a.tarjeta-cobro:active { transform: translateY(3px); box-shadow: 0 1px 0 var(--azul-oscuro); }
+
+/* Banner del día: sol con tinta (antes era un degradado) */
+html[data-tema="cobrador"] .dashboard-movil-stat {
+  background: var(--sol);
+  color: var(--azul-oscuro);
+  border: 2px solid var(--azul-oscuro);
+  border-radius: 22px;
+  box-shadow: 5px 5px 0 var(--azul-oscuro);
+}
+html[data-tema="cobrador"] .dashboard-movil-stat-etiqueta { opacity: 1; font-weight: 700; }
+html[data-tema="cobrador"] .dashboard-movil-stat-valor { font-weight: 800; font-size: 2.3rem; }
+html[data-tema="cobrador"] .dashboard-movil-stat-secundaria { border-top: 2px dashed rgba(11, 60, 73, 0.4); }
+html[data-tema="cobrador"] .dashboard-movil-stat-secundaria .badge-mora {
+  background: var(--azul-oscuro);
+  color: #fff;
+}
+html[data-tema="cobrador"] .dashboard-movil-saludo h1 { font-size: 1.7rem; font-weight: 800; }
+html[data-tema="cobrador"] .boton-icono-salir {
+  border: 2px solid var(--azul-oscuro);
+  border-radius: 12px;
+  color: var(--azul-oscuro);
+  background: var(--papel);
+}
+
+html[data-tema="cobrador"] .badge-mora {
+  background: var(--verde);
+  color: #fff;
+  border: 2px solid var(--azul-oscuro);
+  border-radius: 99px;
+  padding: 2px 10px;
+  font-weight: 700;
+}
+html[data-tema="cobrador"] .girador { border-color: var(--linea); border-top-color: var(--verde); }
+
+/* Login con el tema Caribe (por ejemplo, tras cerrar sesión como cobrador) */
+html[data-tema="cobrador"] .pantalla-login::before { background: var(--gris-claro); }
+html[data-tema="cobrador"] .pantalla-login form,
+html[data-tema="cobrador"] .pantalla-login .opciones-onboarding {
+  border: 2px solid var(--azul-oscuro);
+  border-radius: 22px;
+  box-shadow: 5px 5px 0 var(--azul-oscuro);
+}
+html[data-tema="cobrador"] .pantalla-login button {
+  border: 2px solid var(--azul-oscuro);
+  border-radius: 14px;
+  font-family: var(--fuente-titulos);
+  font-weight: 800;
+  min-height: 56px;
+  box-shadow: 0 4px 0 var(--azul-oscuro);
+}

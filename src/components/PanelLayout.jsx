@@ -43,7 +43,7 @@ export default function PanelLayout({ children, titulo }) {
 
       <aside className={`panel-sidebar ${menuAbierto ? 'panel-sidebar-abierta' : ''}`}>
         <div className="panel-sidebar-logo">
-          <LogoEmpresa empresa={empresa} variante="claro" />
+          <LogoEmpresa empresa={empresa} variante="oscuro" />
         </div>
 
         <nav className="panel-nav">
