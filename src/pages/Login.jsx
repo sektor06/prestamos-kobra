@@ -8,7 +8,15 @@ import { ICONOS } from '../components/iconos'
 export default function Login() {
   const [email, setEmail] = useState('')
   const [password, setPassword] = useState('')
-  const [error, setError] = useState('')
+  const [error, setError] = useState(() => {
+    try {
+      const aviso = sessionStorage.getItem('kobra_aviso') || ''
+      sessionStorage.removeItem('kobra_aviso')
+      return aviso
+    } catch {
+      return ''
+    }
+  })
   const [enviando, setEnviando] = useState(false)
   const [dispositivoRecordado, setDispositivoRecordado] = useState(() =>
     obtenerCredencialesDispositivo()

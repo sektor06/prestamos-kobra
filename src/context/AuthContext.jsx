@@ -4,6 +4,15 @@ import { aplicarTemaEmpresa } from '../lib/tema'
 
 const AuthContext = createContext(null)
 
+// Deja un mensaje para que la pantalla de inicio de sesión lo muestre una vez.
+function avisarEnLogin(mensaje) {
+  try {
+    sessionStorage.setItem('kobra_aviso', mensaje)
+  } catch {
+    // sin almacenamiento: no pasa nada, solo no se verá el aviso
+  }
+}
+
 export function AuthProvider({ children }) {
   const [session, setSession] = useState(null)
   const [perfil, setPerfil] = useState(null)
@@ -63,6 +72,17 @@ export function AuthProvider({ children }) {
     if (error || !perfilData) {
       // Sesión válida pero sin perfil (cuenta incompleta): se cierra para no
       // dejar a nadie en un estado a medias.
+      avisarEnLogin('Esta cuenta no está disponible. Habla con tu administrador.')
+      await supabase.auth.signOut()
+      setPerfil(null)
+      setEmpresa(null)
+      setCargando(false)
+      return
+    }
+
+    // Usuario desactivado por su administrador: no entra.
+    if (perfilData.activo === false) {
+      avisarEnLogin('Tu cuenta está desactivada. Habla con tu administrador.')
       await supabase.auth.signOut()
       setPerfil(null)
       setEmpresa(null)
@@ -82,8 +102,10 @@ export function AuthProvider({ children }) {
       .eq('id', perfilData.empresa_id)
       .single()
 
-    // Empresa desactivada: no se deja entrar a nadie de esa empresa.
-    if (empresaData && empresaData.activo === false) {
+    // Empresa desactivada: no se deja entrar a nadie de esa empresa. (Si la base no devuelve
+    // la empresa es porque está desactivada: ya no da acceso a nadie de ella.)
+    if (!empresaData || empresaData.activo === false) {
+      avisarEnLogin('El acceso de tu empresa está desactivado. Contacta a Kobra.')
       await supabase.auth.signOut()
       setPerfil(null)
       setEmpresa(null)

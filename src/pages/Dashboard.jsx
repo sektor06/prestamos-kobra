@@ -13,6 +13,7 @@ import {
   Cell,
 } from 'recharts'
 import { useAuth } from '../context/AuthContext'
+import { puedeCrearClientes, puedeCrearPrestamos, puedeCobrar } from '../lib/permisos'
 import { supabase } from '../lib/supabaseClient'
 import { formatoMoneda } from '../lib/formato'
 import { yaPasoHoraCierre, hoyISO, fechaLocalISO, inicioDiaLocalUTC, finDiaLocalUTC } from '../lib/cierreDia'
@@ -287,17 +288,21 @@ export default function Dashboard() {
       </div>
 
       <div className="acciones-rapidas">
-        <Link to="/clientes/nuevo" className="accion-rapida">
-          <span className="accion-rapida-icono">{ICONOS.clientes}</span> Nuevo cliente
-        </Link>
-        {(perfil?.rol === 'administrador' || perfil?.rol === 'supervisor') && (
+        {puedeCrearClientes(perfil) && (
+          <Link to="/clientes/nuevo" className="accion-rapida">
+            <span className="accion-rapida-icono">{ICONOS.clientes}</span> Nuevo cliente
+          </Link>
+        )}
+        {puedeCrearPrestamos(perfil) && (
           <Link to="/prestamos/nuevo" className="accion-rapida">
             <span className="accion-rapida-icono">{ICONOS.prestamos}</span> Nuevo préstamo
           </Link>
         )}
-        <Link to="/cobros" className="accion-rapida">
-          <span className="accion-rapida-icono">{ICONOS.cobros}</span> Registrar cobro
-        </Link>
+        {puedeCobrar(perfil) && (
+          <Link to="/cobros" className="accion-rapida">
+            <span className="accion-rapida-icono">{ICONOS.cobros}</span> Registrar cobro
+          </Link>
+        )}
       </div>
 
       {cargando ? (

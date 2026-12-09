@@ -1,5 +1,6 @@
 import { useState } from 'react'
 import { Link } from 'react-router-dom'
+import { etiquetaTipo } from '../lib/permisos'
 import { useAuth } from '../context/AuthContext'
 import {
   conectarImpresora,
@@ -75,7 +76,7 @@ export default function Configurar() {
       <section className="tarjeta-config">
         <h2>Mi cuenta</h2>
         <p><strong>{perfil?.nombre_completo}</strong></p>
-        <p className="nota-gps">{empresa?.nombre_empresa} · {perfil?.rol}</p>
+        <p className="nota-gps">{empresa?.nombre_empresa} · {etiquetaTipo(perfil?.rol)}</p>
       </section>
 
       <button type="button" className="boton-secundario boton-ancho boton-con-icono" onClick={cerrarSesion}>

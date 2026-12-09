@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react'
 import { useNavigate, useParams, Link } from 'react-router-dom'
+import { puedeCrearPrestamos } from '../lib/permisos'
 import { supabase } from '../lib/supabaseClient'
 import { useAuth } from '../context/AuthContext'
 import PanelLayout from '../components/PanelLayout'
@@ -44,7 +45,7 @@ export default function ClienteForm() {
   }, [id])
 
   async function cargarCobradores() {
-    const { data } = await supabase.from('perfiles').select('id, nombre_completo').eq('rol', 'cobrador')
+    const { data } = await supabase.from('perfiles').select('id, nombre_completo').eq('rol', 'cobrador').neq('activo', false)
     setCobradores(data || [])
   }
 
@@ -105,6 +106,7 @@ export default function ClienteForm() {
 
   async function manejarGuardar(e) {
     e.preventDefault()
+    if (perfil?.rol === 'supervisor') return // el supervisor solo mira
     setError('')
     setGuardando(true)
 
@@ -152,7 +154,7 @@ export default function ClienteForm() {
     <div className="pantalla-cliente-form">
       <header>
         {esCobrador && <h1>{editando ? 'Editar cliente' : 'Nuevo cliente'}</h1>}
-        {editando && (
+        {editando && puedeCrearPrestamos(perfil) && (
           <Link to={`/prestamos/nuevo?cliente=${id}`} className="boton-secundario">
             + Préstamo
           </Link>
@@ -273,9 +275,13 @@ export default function ClienteForm() {
 
         {error && <p className="error">{error}</p>}
 
-        <button type="submit" className="boton-primario" disabled={guardando}>
-          {guardando ? 'Guardando...' : 'Guardar cliente'}
-        </button>
+        {perfil?.rol === 'supervisor' ? (
+          <p className="nota-gps">Tu usuario es de solo lectura: puedes ver este cliente, pero no cambiarlo.</p>
+        ) : (
+          <button type="submit" className="boton-primario" disabled={guardando}>
+            {guardando ? 'Guardando...' : 'Guardar cliente'}
+          </button>
+        )}
       </form>
     </div>
   )

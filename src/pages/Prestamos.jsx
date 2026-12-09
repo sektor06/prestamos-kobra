@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react'
 import { Link, useNavigate } from 'react-router-dom'
+import { puedeCrearPrestamos, puedeGestionarTipos } from '../lib/permisos'
 import { supabase } from '../lib/supabaseClient'
 import { useAuth } from '../context/AuthContext'
 import { formatoMoneda } from '../lib/formato'
@@ -104,14 +105,18 @@ export default function Prestamos() {
       <div className="pantalla-prestamos">
         <header>
           <p className="panel-subtitulo">{prestamos.length} préstamo{prestamos.length === 1 ? '' : 's'} registrado{prestamos.length === 1 ? '' : 's'}</p>
-          <Link to="/prestamos/tipos" className="boton-secundario boton-con-icono">
-            <span className="boton-icono-inline">{ICONOS.empresa}</span>
-            Tipos de préstamo
-          </Link>
-          <Link to="/prestamos/nuevo" className="boton-primario boton-con-icono">
-            <span className="boton-icono-inline">{ICONOS.agregar}</span>
-            Nuevo préstamo
-          </Link>
+          {puedeGestionarTipos(perfil) && (
+            <Link to="/prestamos/tipos" className="boton-secundario boton-con-icono">
+              <span className="boton-icono-inline">{ICONOS.empresa}</span>
+              Tipos de préstamo
+            </Link>
+          )}
+          {puedeCrearPrestamos(perfil) && (
+            <Link to="/prestamos/nuevo" className="boton-primario boton-con-icono">
+              <span className="boton-icono-inline">{ICONOS.agregar}</span>
+              Nuevo préstamo
+            </Link>
+          )}
         </header>
 
         {error && <p className="error">{error}</p>}

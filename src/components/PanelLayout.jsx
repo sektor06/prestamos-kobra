@@ -3,17 +3,18 @@ import { Link, useLocation } from 'react-router-dom'
 import { useAuth } from '../context/AuthContext'
 import LogoEmpresa from './LogoEmpresa'
 import { ICONOS } from './iconos'
+import { etiquetaTipo } from '../lib/permisos'
 
 const ITEMS_NAV = [
   { to: '/', label: 'Dashboard', icono: 'dashboard', roles: ['administrador', 'supervisor'] },
-  { to: '/clientes', label: 'Clientes', icono: 'clientes', roles: ['administrador', 'supervisor'] },
-  { to: '/prestamos', label: 'Préstamos', icono: 'prestamos', roles: ['administrador', 'supervisor'] },
-  { to: '/prestamos/tipos', label: 'Tipos de préstamo', icono: 'prestamos', roles: ['administrador', 'supervisor'] },
-  { to: '/calculadora', label: 'Calculadora', icono: 'capital', roles: ['administrador', 'supervisor'] },
+  { to: '/clientes', label: 'Clientes', icono: 'clientes', roles: ['administrador', 'supervisor', 'prestamista'] },
+  { to: '/prestamos', label: 'Préstamos', icono: 'prestamos', roles: ['administrador', 'supervisor', 'prestamista'] },
+  { to: '/prestamos/tipos', label: 'Tipos de préstamo', icono: 'prestamos', roles: ['administrador'] },
+  { to: '/calculadora', label: 'Calculadora', icono: 'capital', roles: ['administrador', 'supervisor', 'prestamista'] },
   { to: '/cobros', label: 'Cobros', icono: 'cobros', roles: ['administrador', 'supervisor'] },
   { to: '/cuadre', label: 'Cuadre', icono: 'capital', roles: ['administrador', 'supervisor'] },
   { to: '/clientes-primer-pago', label: 'Primer pago', icono: 'celebracion', roles: ['administrador', 'supervisor'] },
-  { to: '/empresa/cobradores', label: 'Cobradores', icono: 'cobradores', roles: ['administrador'] },
+  { to: '/empresa/equipo', label: 'Mi equipo', icono: 'cobradores', roles: ['administrador'] },
   { to: '/empresa', label: 'Mi empresa', icono: 'empresa', roles: ['administrador'] },
 ]
 
@@ -82,7 +83,7 @@ export default function PanelLayout({ children, titulo }) {
           <div className="panel-usuario">
             <div className="panel-usuario-info">
               <strong>{perfil?.nombre_completo}</strong>
-              <span>{empresa?.nombre_empresa} · {perfil?.rol}</span>
+              <span>{empresa?.nombre_empresa} · {etiquetaTipo(perfil?.rol)}</span>
             </div>
             <div className="avatar-circulo">{iniciales(perfil?.nombre_completo)}</div>
           </div>

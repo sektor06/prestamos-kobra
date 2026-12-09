@@ -195,9 +195,9 @@ export default function MiEmpresa() {
               Editar datos de la empresa
             </button>
 
-            <Link to="/empresa/cobradores" className="boton-primario boton-ancho boton-con-icono">
+            <Link to="/empresa/equipo" className="boton-primario boton-ancho boton-con-icono">
               <span className="boton-icono-inline">{ICONOS.equipo}</span>
-              Gestionar cobradores
+              Gestionar mi equipo
             </Link>
 
             <hr className="separador-tarjeta-empresa" />

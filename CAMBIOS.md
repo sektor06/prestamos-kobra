@@ -10,3 +10,10 @@
 - Módulos por empresa solo se guardan, aún no apagan funciones.
 - Portar de Cobrika: morosos, reportes, importar clientes, geo-RD, landing.
 - Estado de cuota 'vencida' ya no se marca; la mora se calcula por fecha en la app.
+
+# Equipo y permisos por tipo de usuario
+- Tipos: administrador, prestamista (clientes y préstamos, no cobra), cobrador, supervisor (solo mira).
+- Pantalla "Mi equipo" (antes "Cobradores"): crear usuarios (Préstamo 1, Cobro 2…), cambiar tipo, nueva contraseña/QR, activar/desactivar y reasignar clientes de un cobrador.
+- Las reglas viven en la base de datos (sql/03_equipo_y_permisos.sql); el menú y los botones solo las reflejan.
+- Usuarios desactivados y empresas desactivadas pierden acceso a los datos al instante.
+- Cada préstamo guarda quién lo creó (`creado_por`).

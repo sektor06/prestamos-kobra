@@ -1,4 +1,5 @@
 import { BrowserRouter, Routes, Route, Navigate } from 'react-router-dom'
+import { useAuth } from './context/AuthContext'
 import { AuthProvider } from './context/AuthContext'
 import RutaProtegida from './components/RutaProtegida'
 import RutaSuperAdmin from './components/RutaSuperAdmin'
@@ -7,7 +8,7 @@ import PanelSuperAdmin from './pages/PanelSuperAdmin'
 import EscanearQR from './pages/EscanearQR'
 import AccesoQR from './pages/AccesoQR'
 import MiEmpresa from './pages/MiEmpresa'
-import Cobradores from './pages/Cobradores'
+import Equipo from './pages/Equipo'
 import Dashboard from './pages/Dashboard'
 import Clientes from './pages/Clientes'
 import ClienteForm from './pages/ClienteForm'
@@ -22,6 +23,14 @@ import UltimoCobro from './pages/UltimoCobro'
 import ClientesPrimerPago from './pages/ClientesPrimerPago'
 import Cuadre from './pages/Cuadre'
 import Configurar from './pages/Configurar'
+
+// Cada tipo de usuario aterriza donde le corresponde: el prestamista no tiene resumen
+// financiero, va directo a sus préstamos.
+function Inicio() {
+  const { perfil } = useAuth()
+  if (perfil?.rol === 'prestamista') return <Navigate to="/prestamos" replace />
+  return <Dashboard />
+}
 
 export default function App() {
   return (
@@ -45,7 +54,7 @@ export default function App() {
             path="/"
             element={
               <RutaProtegida>
-                <Dashboard />
+                <Inicio />
               </RutaProtegida>
             }
           />
@@ -60,7 +69,7 @@ export default function App() {
           <Route
             path="/clientes/nuevo"
             element={
-              <RutaProtegida>
+              <RutaProtegida rolesPermitidos={['administrador', 'prestamista', 'cobrador']}>
                 <ClienteForm />
               </RutaProtegida>
             }
@@ -77,7 +86,7 @@ export default function App() {
             path="/prestamos"
             element={
               <RutaProtegida
-                rolesPermitidos={['administrador', 'supervisor', 'cobrador']}
+                rolesPermitidos={['administrador', 'supervisor', 'prestamista', 'cobrador']}
                 validar={(perfil) => perfil.rol !== 'cobrador' || perfil.acceso_prestamos}
               >
                 <Prestamos />
@@ -95,7 +104,7 @@ export default function App() {
           <Route
             path="/prestamos/tipos"
             element={
-              <RutaProtegida rolesPermitidos={['administrador', 'supervisor']}>
+              <RutaProtegida rolesPermitidos={['administrador']}>
                 <TiposPrestamo />
               </RutaProtegida>
             }
@@ -104,7 +113,7 @@ export default function App() {
             path="/prestamos/nuevo"
             element={
               <RutaProtegida
-                rolesPermitidos={['administrador', 'supervisor', 'cobrador']}
+                rolesPermitidos={['administrador', 'prestamista', 'cobrador']}
                 validar={(perfil) => perfil.rol !== 'cobrador' || perfil.acceso_prestamos}
               >
                 <PrestamoForm />
@@ -115,7 +124,7 @@ export default function App() {
             path="/prestamos/:id"
             element={
               <RutaProtegida
-                rolesPermitidos={['administrador', 'supervisor', 'cobrador']}
+                rolesPermitidos={['administrador', 'supervisor', 'prestamista', 'cobrador']}
                 validar={(perfil) => perfil.rol !== 'cobrador' || perfil.acceso_prestamos}
               >
                 <PrestamoDetalle />
@@ -125,7 +134,7 @@ export default function App() {
           <Route
             path="/cobros"
             element={
-              <RutaProtegida>
+              <RutaProtegida rolesPermitidos={['administrador', 'supervisor', 'cobrador']}>
                 <Cobros />
               </RutaProtegida>
             }
@@ -133,7 +142,7 @@ export default function App() {
           <Route
             path="/cobros/:id"
             element={
-              <RutaProtegida>
+              <RutaProtegida rolesPermitidos={['administrador', 'cobrador']}>
                 <CobroForm />
               </RutaProtegida>
             }
@@ -141,7 +150,7 @@ export default function App() {
           <Route
             path="/ultimo-cobro"
             element={
-              <RutaProtegida>
+              <RutaProtegida rolesPermitidos={['administrador', 'supervisor', 'cobrador']}>
                 <UltimoCobro />
               </RutaProtegida>
             }
@@ -149,7 +158,7 @@ export default function App() {
           <Route
             path="/clientes-primer-pago"
             element={
-              <RutaProtegida>
+              <RutaProtegida rolesPermitidos={['administrador', 'supervisor', 'cobrador']}>
                 <ClientesPrimerPago />
               </RutaProtegida>
             }
@@ -157,7 +166,7 @@ export default function App() {
           <Route
             path="/cuadre"
             element={
-              <RutaProtegida>
+              <RutaProtegida rolesPermitidos={['administrador', 'supervisor', 'cobrador']}>
                 <Cuadre />
               </RutaProtegida>
             }
@@ -179,13 +188,14 @@ export default function App() {
             }
           />
           <Route
-            path="/empresa/cobradores"
+            path="/empresa/equipo"
             element={
               <RutaProtegida rolesPermitidos={['administrador']}>
-                <Cobradores />
+                <Equipo />
               </RutaProtegida>
             }
           />
+          <Route path="/empresa/cobradores" element={<Navigate to="/empresa/equipo" replace />} />
         </Routes>
       </AuthProvider>
     </BrowserRouter>

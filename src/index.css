@@ -3007,3 +3007,12 @@ a.tarjeta-cobro:active {
     padding: 16px;
   }
 }
+
+/* ---------- Mi equipo ---------- */
+.equipo-fila { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; }
+.equipo-nombre { display: flex; flex-direction: column; gap: 2px; min-width: 160px; }
+.equipo-tipo { font-size: 13px; color: var(--gris); }
+.equipo-controles { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
+.equipo-inactivo { opacity: 0.6; }
+.equipo-credenciales { background: var(--gris-claro); border-radius: 10px; padding: 8px 14px; margin: 10px 0; word-break: break-all; }
+.equipo-credenciales p { margin: 8px 0; display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }

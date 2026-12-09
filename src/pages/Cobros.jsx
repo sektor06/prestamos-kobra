@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react'
 import { Link, useNavigate } from 'react-router-dom'
+import { puedeCobrar } from '../lib/permisos'
 import { supabase } from '../lib/supabaseClient'
 import { useAuth } from '../context/AuthContext'
 import { formatoMoneda } from '../lib/formato'
@@ -134,19 +135,25 @@ export default function Cobros() {
               </thead>
               <tbody>
                 {filtrados.map((p) => (
-                  <tr key={p.id} onClick={() => navigate(`/cobros/${p.id}`)}>
+                  <tr key={p.id} onClick={() => puedeCobrar(perfil) && navigate(`/cobros/${p.id}`)}>
                     <td>
-                      <Link to={`/cobros/${p.id}`} className="tabla-enlace-fila">
-                        {p.clientes?.nombre_completo || 'Cliente eliminado'}
-                      </Link>
+                      {puedeCobrar(perfil) ? (
+                        <Link to={`/cobros/${p.id}`} className="tabla-enlace-fila">
+                          {p.clientes?.nombre_completo || 'Cliente eliminado'}
+                        </Link>
+                      ) : (
+                        <span>{p.clientes?.nombre_completo || 'Cliente eliminado'}</span>
+                      )}
                     </td>
                     <td className="celda-monto">{formatoMoneda(p.pago_diario)}</td>
                     <td className="celda-monto">{formatoMoneda(p.saldo_pendiente)}</td>
                     <td className="celda-accion">
-                      <Link to={`/cobros/${p.id}`} className="boton-primario boton-cobrar boton-con-icono" onClick={(e) => e.stopPropagation()}>
-                        Cobrar
-                        <span className="boton-icono-inline">{ICONOS.flecha}</span>
-                      </Link>
+                      {puedeCobrar(perfil) && (
+                        <Link to={`/cobros/${p.id}`} className="boton-primario boton-cobrar boton-con-icono" onClick={(e) => e.stopPropagation()}>
+                          Cobrar
+                          <span className="boton-icono-inline">{ICONOS.flecha}</span>
+                        </Link>
+                      )}
                     </td>
                   </tr>
                 ))}

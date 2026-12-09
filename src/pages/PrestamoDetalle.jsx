@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react'
 import { Link, useParams } from 'react-router-dom'
+import { puedeCobrar } from '../lib/permisos'
 import { supabase } from '../lib/supabaseClient'
 import { useAuth } from '../context/AuthContext'
 import { formatoMoneda } from '../lib/formato'
@@ -65,7 +66,7 @@ export default function PrestamoDetalle() {
     <div className="pantalla-prestamo-detalle">
       <header>
         <Link to="/prestamos" className="enlace-volver">&larr; Préstamos</Link>
-        {prestamo.estado !== 'finalizado' && (
+        {prestamo.estado !== 'finalizado' && puedeCobrar(perfil) && (
           <Link to={`/cobros/${prestamo.id}`} className="boton-primario">Cobrar</Link>
         )}
       </header>

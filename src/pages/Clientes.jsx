@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react'
 import { Link, useNavigate } from 'react-router-dom'
+import { puedeCrearClientes } from '../lib/permisos'
 import { supabase } from '../lib/supabaseClient'
 import { useAuth } from '../context/AuthContext'
 import PanelLayout from '../components/PanelLayout'
@@ -113,10 +114,12 @@ export default function Clientes() {
       <div className="pantalla-clientes">
         <header>
           <p className="panel-subtitulo">{clientes.length} cliente{clientes.length === 1 ? '' : 's'} registrado{clientes.length === 1 ? '' : 's'}</p>
-          <Link to="/clientes/nuevo" className="boton-primario boton-con-icono">
-            <span className="boton-icono-inline">{ICONOS.agregar}</span>
-            Nuevo cliente
-          </Link>
+          {puedeCrearClientes(perfil) && (
+            <Link to="/clientes/nuevo" className="boton-primario boton-con-icono">
+              <span className="boton-icono-inline">{ICONOS.agregar}</span>
+              Nuevo cliente
+            </Link>
+          )}
         </header>
 
         {buscador}
